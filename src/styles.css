@@ -1,0 +1,293 @@
+/* Every class and variable starts with "rip" so it never collides with the host app. */
+.rip-root {
+  --rip-accent: #2563eb;
+  --rip-bg: #ffffff;
+  --rip-surface: #f6f8fa;
+  --rip-fg: #1f2328;
+  --rip-muted: #59636e;
+  --rip-border: #d1d9e0;
+  --rip-control-border: #818b98;
+  --rip-danger: #b42318;
+  --rip-danger-bg: #fef3f2;
+  --rip-radius: 10px;
+
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  container: rip / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--rip-fg);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.rip-root *,
+.rip-root *::before,
+.rip-root *::after {
+  box-sizing: border-box;
+}
+.rip-theme-light {
+  color-scheme: light;
+}
+.rip-theme-dark {
+  --rip-accent: #6ea8fe;
+  --rip-bg: #0d1117;
+  --rip-surface: #161b22;
+  --rip-fg: #e6edf3;
+  --rip-muted: #9da7b3;
+  --rip-border: #30363d;
+  --rip-control-border: #6e7681;
+  --rip-danger: #ff9b93;
+  --rip-danger-bg: #2d1518;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .rip-theme-auto {
+    --rip-accent: #6ea8fe;
+    --rip-bg: #0d1117;
+    --rip-surface: #161b22;
+    --rip-fg: #e6edf3;
+    --rip-muted: #9da7b3;
+    --rip-border: #30363d;
+    --rip-control-border: #6e7681;
+    --rip-danger: #ff9b93;
+    --rip-danger-bg: #2d1518;
+    color-scheme: dark;
+  }
+}
+
+.rip-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 24px 16px;
+  border: 1.5px dashed var(--rip-control-border);
+  border-radius: var(--rip-radius);
+  background: var(--rip-surface);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.rip-drop:hover:not(:disabled),
+.rip-dragging .rip-drop {
+  border-color: var(--rip-accent);
+}
+.rip-dragging .rip-drop {
+  border-style: solid;
+}
+.rip-drop-title {
+  font-weight: 600;
+}
+.rip-drop-hint,
+.rip-meta,
+.rip-status {
+  color: var(--rip-muted);
+  font-size: 12px;
+}
+.rip-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Drawn inside the control, so its contrast depends on our background and not on the page's. */
+.rip-root button:focus-visible {
+  outline: 2px solid var(--rip-accent);
+  outline-offset: -4px;
+}
+.rip-root:focus-visible {
+  outline: 2px solid var(--rip-accent);
+}
+.rip-root button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rip-list,
+.rip-notices ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rip-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--rip-border);
+  border-radius: var(--rip-radius);
+  background: var(--rip-bg);
+}
+.rip-item-dragged {
+  border-color: var(--rip-accent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 18%);
+}
+.rip-grip {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  color: var(--rip-muted);
+  cursor: grab;
+  touch-action: none;
+}
+.rip-item-dragged .rip-grip {
+  cursor: grabbing;
+}
+.rip-thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  background: var(--rip-surface);
+  object-fit: cover;
+}
+.rip-thumb-empty {
+  border: 1px solid var(--rip-border);
+}
+.rip-item-queued .rip-thumb-empty,
+.rip-item-processing .rip-thumb-empty {
+  animation: rip-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes rip-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rip-root .rip-thumb-empty {
+    animation: none;
+  }
+}
+.rip-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.rip-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rip-status {
+  overflow-wrap: anywhere;
+}
+.rip-item-error {
+  border-color: var(--rip-danger);
+}
+.rip-item-error .rip-status {
+  color: var(--rip-danger);
+}
+.rip-actions {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+.rip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.rip-button:hover:not(:disabled) {
+  background: var(--rip-surface);
+  border-color: var(--rip-control-border);
+}
+.rip-retry {
+  border-color: var(--rip-control-border);
+}
+.rip-notices {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--rip-radius);
+  background: var(--rip-danger-bg);
+  color: var(--rip-danger);
+  overflow-wrap: anywhere;
+}
+.rip-notices ul {
+  min-width: 0;
+}
+
+/* Visually hidden but rendered: the form field must stay able to show validation messages. */
+.rip-sr,
+.rip-form-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  /* Dragging files and Ctrl+V do not apply to touch devices. */
+  .rip-drop-hint {
+    display: none;
+  }
+  .rip-button {
+    min-width: 44px;
+    height: 44px;
+  }
+  .rip-grip {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .rip-root button:focus-visible,
+  .rip-root:focus-visible,
+  .rip-item-dragged {
+    outline: 2px solid Highlight;
+  }
+  .rip-item-error {
+    border: 3px double CanvasText;
+  }
+  .rip-dragging .rip-drop {
+    border-color: Highlight;
+  }
+}
+
+@container rip (max-width: 440px) {
+  .rip-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .rip-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    width: 100%;
+  }
+  .rip-thumb {
+    width: 48px;
+    height: 48px;
+  }
+}
